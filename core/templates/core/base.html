@@ -1,0 +1,173 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DEE PLUS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+  <style>
+    *,
+    html {
+      font-family: "Roboto", sans-serif;
+    }
+
+    body {
+      background: #fce9e9;
+      font-family: "Roboto", sans-serif;
+    }
+
+    .custom-nav-container {
+      background: #b38bc3;
+      border-radius: 50px;
+      padding: 20px 60px;
+    }
+
+    .logo-img {
+      width: 120px;
+    }
+
+    .custom-nav-link {
+      color: #ffffff;
+      margin: 0 25px;
+      text-decoration: none;
+      font-size: 26px;
+    }
+
+    .custom-nav-link.active {
+      color: #630033;
+    }
+
+    .nav-icon {
+      color: #ffffff;
+      font-size: 26px;
+    }
+
+    .custom-nav-link:hover {
+      color: #ffff00;
+    }
+
+    @media (max-width:992px) {
+      .custom-nav-link {
+        display: block;
+        margin: 10px 0;
+        text-align: center;
+      }
+
+      .custom-nav-container {
+        padding: 20px 30px;
+      }
+    }
+
+    .footer-container {
+      background: #b38bc3;
+      border-radius: 60px;
+      color: #ffffff;
+    }
+
+    .footer-list li {
+      color: #ffffff;
+      font-size: 22px;
+      margin-bottom: 8px;
+      list-style: none;
+      line-height: 1.3rem;
+    }
+
+    .footer-text {
+      color: #ffffff;
+      font-size: 22px;
+      line-height: 1.3rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar navbar-dark navbar-expand-lg container-fluid mt-3 custom-navbar">
+    <div class="custom-nav-container d-flex align-items-center justify-content-between flex-grow-1">
+
+      <img src="{% static 'images/logo.png' %}" class="logo-img" alt="DEE PLUS">
+
+      <button class="navbar-toggler border-0 d-lg-none" type="button" data-bs-toggle="collapse"
+        data-bs-target="#navLinks" aria-controls="navLinks" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-center flex-grow-1" id="navLinks">
+        <a class="custom-nav-link {% if request.path == '/' %}active{% endif %}" href="{% url 'home' %}">Home</a>
+        <a class="custom-nav-link {% if request.path == '/therapy/' %}active{% endif %}"
+          href="{% url 'therapy' %}">Therapy</a>
+        <a class="custom-nav-link {% if request.path == '/about/' %}active{% endif %}" href="{% url 'about' %}">About
+          Us</a>
+        <a class="custom-nav-link {% if request.path == '/meditation/' %}active{% endif %}"
+          href="{% url 'meditation' %}">Meditation</a>
+        <a class="custom-nav-link {% if request.path == '/contact/' %}active{% endif %}"
+          href="{% url 'contact' %}">Contact Us</a>
+      </div>
+
+      <div class="d-flex align-items-center gap-4">
+        <i class="bi bi-search nav-icon"></i>
+        {% if user.is_authenticated %}
+        <!-- User is logged in: show Logout button -->
+        <form method="post" action="{% url 'logout' %}" style="display:inline;">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-link nav-link" title="Logout">
+            <i class="bi bi-box-arrow-right nav-icon"></i>
+          </button>
+        </form>
+        {% else %}
+        <!-- User is not logged in: show Login button -->
+        <a href="{% url 'login' %}" class="nav-link" title="Login / Register">
+          <i class="bi bi-person nav-icon"></i>
+        </a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+
+  {% block content %}{% endblock %}
+
+  <footer class="container-fluid">
+    <div class="footer-container d-flex flex-column flex-lg-row justify-content-between align-items-start p-4">
+      <div><img style="width: 200px;padding-top: 20px;" src="{% static 'images/logo.png' %}" class="logo-img"
+          alt="Dee Plus"></div>
+      <div>
+        <ul class="footer-list">
+          <li>Home</li>
+          <li>Happiness Week</li>
+          <li>About Us</li>
+          <li>Contact Us</li>
+          <li>Course</li>
+          <li>Meditation</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="footer-list">
+          <li>Quick links</li>
+          <li>FAQ</li>
+          <li>Terms &amp; Conditions</li>
+          <li>Help Center</li>
+          <li>Partnership</li>
+        </ul>
+      </div>
+      <div class="footer-text">
+        Opening Time<br>Monday - Sunday<br>9.00 AM To 9.00PM <br><br><br><br>
+        <img style="width: 120px;height: 120px;" src="{% static 'images/foot.png' %}">
+      </div>
+      <div class="footer-text">
+        <i class="bi bi-geo-alt-fill"></i> Contact:<br>
+        6, Hethendran Street,<br>
+        Kongu Nagar,<br>
+        Karur - 26<br><br>
+        <i class="bi bi-telephone-fill"></i> +9532 32556<br>
+        <i class="bi bi-envelope-fill"></i> deepluswell@gmail.com
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
